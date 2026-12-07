@@ -33,6 +33,7 @@ function useConfetti() {
 
 // "Expense submitted": a green tick that pops in, a confetti burst, then the amount and where it's gone.
 export function SubmittedView({ expense, onAnother }: { expense: Expense; onAnother: () => void }) {
+  const when = trackerDates(expense.createdAt);
   const { state } = useStore();
   const nav = useNav();
   const insets = useSafeAreaInsets();
@@ -134,12 +135,12 @@ export function SubmittedView({ expense, onAnother }: { expense: Expense; onAnot
           <Text style={styles.sentText}>Sent to {who}</Text>
         </Animated.View>
 
-        <Animated.View style={[styles.tracker, up(rise[2])]} accessibilityLabel="Submitted. Next: review, then paid.">
-          <Step label="Submitted" state="done" />
+        <Animated.View style={[styles.tracker, up(rise[2])]} accessibilityLabel={`Submitted ${when.submitted}. Review expected by ${when.review}, payout by ${when.paid}.`}>
+          <Step label="Submitted" note={when.submitted} state="done" />
           <View style={[styles.bar, { backgroundColor: GREEN }]} />
-          <Step label="Review" state="now" />
+          <Step label="Review" note={`Est. by ${when.review}`} state="now" />
           <View style={styles.bar} />
-          <Step label="Paid" state="next" />
+          <Step label="Paid" note={`Est. by ${when.paid}`} state="next" />
         </Animated.View>
       </View>
 
@@ -158,7 +159,19 @@ export function SubmittedView({ expense, onAnother }: { expense: Expense; onAnot
   );
 }
 
-function Step({ label: text, state }: { label: string; state: 'done' | 'now' | 'next' }) {
+// Submitted time, plus the usual turnaround: review within 2 days, payout within 5.
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function trackerDates(iso: string) {
+  const at = new Date(iso);
+  const t = isNaN(at.getTime()) ? new Date() : at;
+  const day = (d: Date) => `${d.getDate()} ${MON[d.getMonth()]}`;
+  const plus = (n: number) => new Date(t.getTime() + n * 86400000);
+  const h = t.getHours();
+  const time = `${h % 12 || 12}:${String(t.getMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  return { submitted: `${day(t)}, ${time}`, review: day(plus(2)), paid: day(plus(5)) };
+}
+
+function Step({ label: text, note, state }: { label: string; note?: string; state: 'done' | 'now' | 'next' }) {
   return (
     <View style={styles.step}>
       {state === 'done' ? (
@@ -169,6 +182,7 @@ function Step({ label: text, state }: { label: string; state: 'done' | 'now' | '
         <View style={[styles.stepDot, state === 'now' && { borderColor: colors.ink }]}>{state === 'now' ? <View style={styles.nowDot} /> : null}</View>
       )}
       <Text style={[styles.stepText, state === 'done' && { fontFamily: font.bold, color: colors.ink }, state === 'next' && { color: colors.inkMuted }]}>{text}</Text>
+      {note ? <Text style={styles.stepNote}>{note}</Text> : null}
     </View>
   );
 }
@@ -187,8 +201,9 @@ const styles = StyleSheet.create({
   sentPill: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 10, borderRadius: radius.pill, backgroundColor: colors.ink },
   sentDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#5FD39A' },
   sentText: { fontFamily: font.semibold, fontSize: 13.5, color: colors.onInk },
-  tracker: { flexDirection: 'row', alignItems: 'flex-start', width: '100%', maxWidth: 300 },
-  step: { width: 72, alignItems: 'center', gap: 6 },
+  tracker: { flexDirection: 'row', alignItems: 'flex-start', width: '100%', maxWidth: 330 },
+  step: { width: 86, alignItems: 'center', gap: 6 },
+  stepNote: { marginTop: -3, fontFamily: font.medium, fontSize: 11, color: colors.inkMuted, textAlign: 'center' },
   stepDot: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: '#E2E2E2', backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
   nowDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.ink },
   stepText: { fontFamily: font.semibold, fontSize: 12, color: colors.inkSoft },

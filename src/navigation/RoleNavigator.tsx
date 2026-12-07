@@ -10,6 +10,7 @@ import { ManagerApprovalsScreen, ManagerBudgetsScreen, ManagerDashboardScreen, M
 import { ProducerDepartmentsScreen, ProducerExpensesScreen, ProducerInboxScreen, ProducerOverviewScreen } from '../screens/producer/ProducerScreens';
 import { AiChatScreen } from '../screens/shared/AiChatScreen';
 import { DepartmentScreen } from '../screens/shared/DepartmentScreen';
+import { AddBudgetScreen } from '../screens/manager/ProjectBudget';
 import { ExpenseDetailScreen } from '../screens/shared/ExpenseDetailScreen';
 import { NewExpenseScreen, SubmittedScreen } from '../screens/shared/NewExpenseScreen';
 import { CrewProjectScreen, ManagerProjectScreen, AllProjectsScreen } from '../screens/shared/ProjectPlanScreens';
@@ -51,6 +52,8 @@ function renderRoute(r: Route) {
       return <DepartmentScreen key={r.id} id={r.id} />;
     case 'budgetRequest':
       return <BudgetRequestScreen departmentId={r.departmentId} />;
+    case 'addBudget':
+      return <AddBudgetScreen projectId={r.projectId} />;
     case 'profile':
       return <ProfileScreen />;
   }

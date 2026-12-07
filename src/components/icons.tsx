@@ -14,6 +14,7 @@ import CheckCheck from 'lucide-react-native/icons/check-check';
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import ChevronUp from 'lucide-react-native/icons/chevron-up';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
+import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import CircleAlert from 'lucide-react-native/icons/circle-alert';
 import Clapperboard from 'lucide-react-native/icons/clapperboard';
 import Clock from 'lucide-react-native/icons/clock';
@@ -76,6 +77,7 @@ const LINE: Record<string, LucideIcon> = {
   'chevron-down': ChevronDown,
   'chevron-up': ChevronUp,
   'chevron-right': ChevronRight,
+  'chevron-left': ChevronLeft,
   alert: CircleAlert,
   clapperboard: Clapperboard,
   clock: Clock,

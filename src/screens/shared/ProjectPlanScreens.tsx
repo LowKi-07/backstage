@@ -7,6 +7,7 @@ import { Avatar, Button, EmptyState, Screen, Segmented } from '../../components/
 import { PAST_PROJECTS, PROJECT_SPEND, PROJECTS } from '../../data/projects';
 import { useNav } from '../../navigation/Nav';
 import { CrewTab } from '../manager/CrewDirectoryScreens';
+import { BudgetTab } from '../manager/ProjectBudget';
 import { managedDepartmentIds } from '../../store/selectors';
 import { useStore } from '../../store/Store';
 import { colors, font, radius, space } from '../../theme';
@@ -41,7 +42,7 @@ export function ManagerProjectScreen() {
   const [flash, setFlash] = useState<string | null>(null);
   const [error, setError] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [view, setView] = useState<'tasks' | 'crew'>('tasks');
+  const [view, setView] = useState<'tasks' | 'budget' | 'crew'>('tasks');
   const [adding, setAdding] = useState(false);
   if (!currentUser) return null;
 
@@ -94,6 +95,7 @@ export function ManagerProjectScreen() {
       <Segmented
         options={[
           { key: 'tasks', label: 'Tasks' },
+          { key: 'budget', label: 'Budget' },
           { key: 'crew', label: 'Crew' },
         ]}
         value={view}
@@ -102,6 +104,8 @@ export function ManagerProjectScreen() {
 
       {view === 'crew' ? (
         <CrewTab />
+      ) : view === 'budget' ? (
+        <BudgetTab projectId={listing.id} />
       ) : (
         <>
       <View style={[styles.headRow, { zIndex: 5 }]}>

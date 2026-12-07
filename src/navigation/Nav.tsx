@@ -22,6 +22,7 @@ export type Route =
   | { name: 'payouts' }
   | { name: 'department'; id: string }
   | { name: 'budgetRequest'; departmentId?: string }
+  | { name: 'addBudget'; projectId?: string }
   | { name: 'profile' };
 
 export interface TabDef {

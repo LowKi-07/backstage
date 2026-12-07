@@ -331,13 +331,12 @@ export function ProducerExpensesScreen() {
 
 export function ProducerDepartmentsScreen() {
   const { state } = useStore();
-  const nav = useNav();
   const p = projectSummary(state);
   return (
     <Screen title="budgets" subtitle={`${formatCompact(p.allocated)} allocated of ${formatCompact(p.totalBudget)}`}>
       <View style={{ gap: space.md }}>
         {state.departments.map((d) => (
-          <DepartmentCard key={d.id} dept={d} onPress={() => nav.push({ name: 'department', id: d.id })} />
+          <DepartmentCard key={d.id} dept={d} />
         ))}
       </View>
       <Card style={{ gap: 6 }}>
